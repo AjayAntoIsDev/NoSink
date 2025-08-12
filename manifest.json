@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.schemastore.org/chrome-manifest",
+  "manifest_version": 3,
+  "name": "NoSink Toggle",
+  "version": "1.0.0",
+  "description": "A simple cross-browser toggle that grayscales pages.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NoSink Toggle",
+    "default_icon": {
+      "16": "icon.png",
+      "32": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://summer.hackclub.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "nosink-toggle@example.com",
+      "strict_min_version": "109.0"
+    }
+  }
+}

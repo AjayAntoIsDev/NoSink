@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/chrome-manifest",
+  "manifest_version": 2,
+  "name": "NoSink Toggle",
+  "version": "1.0.1",
+  "description": "Remove the annoying shink effect",
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "NoSink Toggle"
+  },
+  "permissions": ["storage", "tabs", "webNavigation"],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://summer.hackclub.com/*"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "nosink-toggle@example.com",
+      "strict_min_version": "78.0"
+    }
+  }
+}
